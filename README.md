@@ -2,6 +2,9 @@
 
 > English corpus comparison and writing-style diagnostics in the browser.
 
+**Live site:** <https://deepsleep77-ship-it.github.io/echowrite/>  
+**Repository:** <https://github.com/deepsleep77-ship-it/echowrite>
+
 EchoWrite is a small language-data project for comparing two English texts. It helps an English learner move beyond a vague judgement such as “this essay feels weaker” and instead inspect concrete textual evidence: lexical diversity, sentence rhythm, connectors, academic vocabulary, readability, repeated collocations, and topic overlap.
 
 ## Features
@@ -116,7 +119,7 @@ The site is a static application and can be hosted on GitHub Pages:
 1. Create a public repository named `echowrite`.
 2. Push the files from this directory to the repository's default branch.
 3. In **Settings → Pages**, deploy from the default branch and the repository root.
-4. The expected address is `https://deepsleep77-ship-it.github.io/echowrite/`.
+4. The site is available at `https://deepsleep77-ship-it.github.io/echowrite/`.
 
 ## Author
 
