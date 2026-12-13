@@ -1,0 +1,11 @@
+{
+  "name": "echowrite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser-based English corpus comparison and writing-style diagnostic tool.",
+  "scripts": {
+    "test": "node --test tests/analyzer.test.js",
+    "start": "python -m http.server 8000"
+  }
+}

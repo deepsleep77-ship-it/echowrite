@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="EchoWrite 是一个可交互的英语作文语料对比与风格诊断工具，从词汇、句式、衔接和主题相似度解释两篇英文文本的差异。"
+    />
+    <meta name="theme-color" content="#17231f" />
+    <meta property="og:title" content="EchoWrite｜英语作文语料对比与风格诊断" />
+    <meta
+      property="og:description"
+      content="比较两篇英文文本的词汇、句法、衔接、学术表达与主题重合，生成可解释的修改建议。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/hero.png" />
+    <title>EchoWrite｜英语作文语料对比与风格诊断</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="EchoWrite 首页">
+        <span class="brand-mark">EW</span>
+        <span class="brand-text">
+          <strong>EchoWrite</strong>
+          <small>语料对比与风格诊断</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#analyzer">开始分析</a>
+        <a href="#results">诊断结果</a>
+        <a href="#method">分析方法</a>
+      </nav>
+      <a class="header-note" href="#method">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        本地运行 · 不上传正文
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>LANGUAGE DATA STUDIO</span><span>2026</span></p>
+          <h1>听见两篇文本之间<br /><em>细微的回声。</em></h1>
+          <p class="hero-lead">
+            把作文和参考文本放在一起，不只看“像不像”。EchoWrite
+            从词汇丰富度、句法节奏、衔接密度、学术表达和主题重合五个角度，生成一份能直接用于修改的可视化诊断。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#analyzer">
+              打开分析工作台
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button class="text-button" id="hero-demo" type="button">
+              先看示例
+            </button>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt>100%</dt>
+              <dd>浏览器本地计算</dd>
+            </div>
+            <div>
+              <dt>5</dt>
+              <dd>维度对比分析</dd>
+            </div>
+            <div>
+              <dt>0</dt>
+              <dd>API Key 要求</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-panel" aria-label="分析预览">
+          <div class="hero-panel-head">
+            <span>ECHO SIGNAL / 001</span>
+            <span class="signal-status">READY</span>
+          </div>
+          <div class="signal-graphic" aria-hidden="true">
+            <svg viewBox="0 0 560 180" role="img">
+              <path class="signal-line signal-line-a" d="M0 104 C45 102, 64 58, 104 70 S168 145, 214 96 S276 41, 320 81 S378 132, 423 74 S500 52, 560 79" />
+              <path class="signal-line signal-line-b" d="M0 118 C54 113, 83 103, 121 105 S173 85, 215 101 S280 128, 326 105 S386 88, 426 109 S499 120, 560 93" />
+              <g class="signal-guides">
+                <line x1="0" y1="30" x2="560" y2="30" />
+                <line x1="0" y1="90" x2="560" y2="90" />
+                <line x1="0" y1="150" x2="560" y2="150" />
+              </g>
+            </svg>
+            <span class="signal-label signal-label-a">你的文本</span>
+            <span class="signal-label signal-label-b">参考文本</span>
+          </div>
+          <div class="hero-score-row">
+            <div>
+              <span>语言信号</span>
+              <strong>词汇 / 句法 / 衔接</strong>
+            </div>
+            <span class="hero-score">5D</span>
+          </div>
+          <blockquote>
+            “优秀写作不是把句子变复杂，而是让每一个选择都留下清楚的理由。”
+          </blockquote>
+        </aside>
+      </section>
+
+      <section class="workspace" id="analyzer">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">01 / ANALYZE</p>
+            <h2>把两段文字放到同一张桌上。</h2>
+          </div>
+          <div class="section-tools">
+            <button class="ghost-button" id="load-sample" type="button">载入示例</button>
+            <button class="ghost-button" id="clear-all" type="button">清空</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <article class="editor-card editor-card-a">
+            <header class="editor-head">
+              <div class="editor-title">
+                <span class="text-number">A</span>
+                <div>
+                  <label for="text-a">我的文本</label>
+                  <span>学习者的作文或待修改稿件</span>
+                </div>
+              </div>
+              <label class="upload-label">
+                导入 TXT
+                <input id="file-a" type="file" accept=".txt,.md,text/plain,text/markdown" />
+              </label>
+            </header>
+            <textarea
+              id="text-a"
+              spellcheck="false"
+              maxlength="20000"
+              placeholder="在这里粘贴你的英文作文……"
+              aria-describedby="count-a privacy-note"
+            ></textarea>
+            <footer class="editor-foot">
+              <span id="count-a">0 个单词 · 0 个字符</span>
+              <span>建议 80–500 词</span>
+            </footer>
+          </article>
+
+          <article class="editor-card editor-card-b">
+            <header class="editor-head">
+              <div class="editor-title">
+                <span class="text-number">B</span>
+                <div>
+                  <label for="text-b">参考文本</label>
+                  <span>范文、同题作文或另一版草稿</span>
+                </div>
+              </div>
+              <label class="upload-label">
+                导入 TXT
+                <input id="file-b" type="file" accept=".txt,.md,text/plain,text/markdown" />
+              </label>
+            </header>
+            <textarea
+              id="text-b"
+              spellcheck="false"
+              maxlength="20000"
+              placeholder="粘贴用来对照的英文文本……"
+              aria-describedby="count-b privacy-note"
+            ></textarea>
+            <footer class="editor-foot">
+              <span id="count-b">0 个单词 · 0 个字符</span>
+              <span>两篇文本越接近同题，对比越有效</span>
+            </footer>
+          </article>
+        </div>
+
+        <div class="workspace-actions">
+          <p id="privacy-note">
+            <span class="privacy-icon" aria-hidden="true"></span>
+            所有计算在你的浏览器内完成，正文不会上传到服务器。
+          </p>
+          <button class="button button-primary analyze-button" id="analyze" type="button">
+            <span>开始生成诊断</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="inline-message" id="inline-message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="results" id="results" aria-live="polite">
+        <div class="section-heading results-heading">
+          <div>
+            <p class="section-index">02 / DIAGNOSTIC</p>
+            <h2>同一主题，两种写法。</h2>
+            <p class="result-timestamp" id="result-timestamp">等待分析</p>
+          </div>
+          <div class="section-tools">
+            <button class="ghost-button" id="copy-findings" type="button">复制结论</button>
+            <button class="ghost-button" id="download-report" type="button">导出报告</button>
+          </div>
+        </div>
+
+        <div class="score-overview">
+          <article class="score-card">
+            <p>文本 A · 当前表达</p>
+            <div class="score-display">
+              <div class="score-orbit" id="score-orbit-a" style="--score: 0">
+                <span id="score-a">0</span>
+                <small>/100</small>
+              </div>
+              <div>
+                <strong id="score-label-a">等待分析</strong>
+                <span id="score-caption-a">综合语言信号</span>
+              </div>
+            </div>
+          </article>
+          <div class="similarity-card">
+            <span class="similarity-kicker">TEXTUAL OVERLAP</span>
+            <strong><span id="similarity-value">0</span><small>%</small></strong>
+            <p id="similarity-label">词汇分布相似度</p>
+            <div class="similarity-line"><span id="similarity-bar"></span></div>
+            <div class="similarity-meta">
+              <span>共同词汇 <b id="overlap-value">0%</b></span>
+              <span>共享词 <b id="shared-count">0</b></span>
+            </div>
+          </div>
+          <article class="score-card">
+            <p>文本 B · 参考表达</p>
+            <div class="score-display score-display-b">
+              <div class="score-orbit score-orbit-b" id="score-orbit-b" style="--score: 0">
+                <span id="score-b">0</span>
+                <small>/100</small>
+              </div>
+              <div>
+                <strong id="score-label-b">等待分析</strong>
+                <span id="score-caption-b">综合语言信号</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="diagnostic-grid">
+          <article class="panel metric-panel">
+            <header class="panel-head">
+              <div>
+                <p class="panel-kicker">SIDE BY SIDE</p>
+                <h3>关键指标对照</h3>
+              </div>
+              <span class="legend">
+                <i class="legend-a"></i>文本 A
+                <i class="legend-b"></i>文本 B
+              </span>
+            </header>
+            <div class="metric-table" id="metric-table"></div>
+          </article>
+
+          <article class="panel radar-panel">
+            <header class="panel-head">
+              <div>
+                <p class="panel-kicker">FIVE DIMENSIONS</p>
+                <h3>语言轮廓</h3>
+              </div>
+              <span class="radar-unit">标准化 /100</span>
+            </header>
+            <div class="radar-wrap">
+              <canvas id="radar-canvas" aria-label="文本 A 与文本 B 的五维语言特征雷达图"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel finding-panel">
+          <header class="panel-head finding-head">
+            <div>
+              <p class="panel-kicker">EDITORIAL NOTES</p>
+              <h3>优先修改建议</h3>
+            </div>
+            <p>建议以文本 A 的修改为优先，文本 B 只作为语料参照。</p>
+          </header>
+          <div class="finding-list" id="finding-list"></div>
+        </article>
+
+        <div class="detail-grid">
+          <article class="panel">
+            <header class="panel-head">
+              <div>
+                <p class="panel-kicker">WORD FREQUENCY</p>
+                <h3>高频内容词</h3>
+              </div>
+            </header>
+            <div class="word-columns">
+              <div>
+                <h4><span class="dot dot-a"></span>文本 A</h4>
+                <div class="word-bars" id="words-a"></div>
+              </div>
+              <div>
+                <h4><span class="dot dot-b"></span>文本 B</h4>
+                <div class="word-bars" id="words-b"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <header class="panel-head">
+              <div>
+                <p class="panel-kicker">SENTENCE RHYTHM</p>
+                <h3>句长分布</h3>
+              </div>
+            </header>
+            <div class="rhythm-chart" id="sentence-rhythm"></div>
+            <div class="rhythm-note">
+              短长句交错会形成写作的“呼吸”。平均句长接近 15–22 词且分布有变化时，阅读节奏通常较自然。
+            </div>
+          </article>
+        </div>
+
+        <div class="detail-grid">
+          <article class="panel">
+            <header class="panel-head">
+              <div>
+                <p class="panel-kicker">COLLOCATION TRACE</p>
+                <h3>反复出现的搭配</h3>
+              </div>
+            </header>
+            <div class="collocation-grid">
+              <div>
+                <h4>文本 A</h4>
+                <div class="chip-list" id="collocations-a"></div>
+              </div>
+              <div>
+                <h4>文本 B</h4>
+                <div class="chip-list" id="collocations-b"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <header class="panel-head">
+              <div>
+                <p class="panel-kicker">LANGUAGE MAP</p>
+                <h3>词汇回声</h3>
+              </div>
+            </header>
+            <div class="echo-map">
+              <div>
+                <span>共同关注</span>
+                <div class="chip-list" id="shared-words"></div>
+              </div>
+              <div class="unique-row">
+                <p><span class="dot dot-a"></span>A 独有</p>
+                <div class="chip-list compact" id="unique-a"></div>
+                <p><span class="dot dot-b"></span>B 独有</p>
+                <div class="chip-list compact" id="unique-b"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel text-panel">
+          <header class="panel-head">
+            <div>
+              <p class="panel-kicker">ANNOTATED TEXT</p>
+              <h3>文本 A 关键词痕迹</h3>
+            </div>
+            <div class="highlight-legend">
+              <span><i class="mark-sample repeat"></i>重复词</span>
+              <span><i class="mark-sample academic"></i>学术词</span>
+              <span><i class="mark-sample link"></i>衔接词</span>
+            </div>
+          </header>
+          <div class="annotated-text" id="annotated-text"></div>
+        </article>
+      </section>
+
+      <section class="method-section" id="method">
+        <div class="method-intro">
+          <p class="section-index">03 / METHOD</p>
+          <h2>每个结论，都能回到文本证据。</h2>
+          <p>
+            EchoWrite 使用确定性的统计规则，而不是让大模型“凭感觉”打分。结果可解释、可复现，也适合用来理解语言数据课程中的基本概念。
+          </p>
+        </div>
+        <div class="method-grid">
+          <article>
+            <span>01</span>
+            <h3>词汇与句式</h3>
+            <p>通过内容词、词汇丰富度、平均词长和句长变化，观察文本是否重复、是否需要调整节奏。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>衔接与可读性</h3>
+            <p>统计显性连接词和 Flesch 可读性指标，但不把单项分数当作唯一判断依据。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>主题重合</h3>
+            <p>以内容词频率向量计算余弦相似度，并列出两篇文本的共同词和独有词。</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>使用边界</h3>
+            <p>工具不做语法纠错，也不替代教师评价。它提供的是观察文本的证据与修改方向。</p>
+          </article>
+        </div>
+        <p class="reference-count" id="reference-count"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <span class="brand-mark">EW</span>
+        <p><strong>EchoWrite</strong><br />英语作文语料对比与风格诊断</p>
+      </div>
+      <p>张家梁 · 语言数据分析课程项目 · 2026</p>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
